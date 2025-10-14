@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../../../../contexts/AuthContext';
 import { useRouter } from 'next/navigation';
 import { restaurantsApi, productsApi } from '../../../../services/api';
-import { Restaurant, ProductCategory, UserRole } from '../../../../types';
+import { Restaurant, ProductCategory, UserRole, ProductStatus } from '../../../../types';
 import { Button } from '../../../../components/Button';
 import { Card } from '../../../../components/Card';
 import { AuthButton } from '../../../../components/AuthButton';
@@ -96,7 +96,7 @@ export default function AddMenuItem() {
       const productData = {
         ...formData,
         restaurantId: restaurant.id,
-        status: 'ACTIVE',
+        status: ProductStatus.AVAILABLE,
         isActive: true,
         orderCount: 0,
         rating: 0,
