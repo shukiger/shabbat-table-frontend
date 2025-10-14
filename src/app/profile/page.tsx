@@ -128,14 +128,14 @@ export default function ProfilePage() {
         restaurant: 'Shabbat Delights',
         price: 12.99,
         image: '/api/placeholder/150/150'
-      } as Product,
+      } as unknown as Product,
       {
         id: '2',
         name: 'Brisket',
         restaurant: 'Shabbat Delights',
         price: 24.99,
         image: '/api/placeholder/150/150'
-      } as Product
+      } as unknown as Product
     ]);
   };
 
