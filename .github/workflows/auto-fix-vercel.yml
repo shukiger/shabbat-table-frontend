@@ -1,0 +1,127 @@
+name: Auto-Fix Vercel Deployment Errors
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+  schedule:
+    # Check every 5 minutes for deployment status
+    - cron: '*/5 * * * *'
+
+jobs:
+  monitor-and-fix:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }}
+        fetch-depth: 0
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Check Vercel deployment status
+      id: check-vercel
+      run: |
+        echo "Checking Vercel deployment status..."
+        # Get the latest deployment status from Vercel API
+        DEPLOYMENT_STATUS=$(curl -s -H "Authorization: Bearer ${{ secrets.VERCEL_TOKEN }}" \
+          "https://api.vercel.com/v6/deployments?projectId=${{ secrets.VERCEL_PROJECT_ID }}&limit=1" | \
+          jq -r '.deployments[0].state // "unknown"')
+        
+        echo "Current deployment status: $DEPLOYMENT_STATUS"
+        echo "status=$DEPLOYMENT_STATUS" >> $GITHUB_OUTPUT
+        
+        if [ "$DEPLOYMENT_STATUS" = "ERROR" ] || [ "$DEPLOYMENT_STATUS" = "BUILDING" ]; then
+          echo "needs_check=true" >> $GITHUB_OUTPUT
+        else
+          echo "needs_check=false" >> $GITHUB_OUTPUT
+        fi
+
+    - name: Get deployment logs
+      if: steps.check-vercel.outputs.needs_check == 'true'
+      id: get-logs
+      run: |
+        echo "Fetching deployment logs..."
+        # Get the latest deployment logs
+        DEPLOYMENT_ID=$(curl -s -H "Authorization: Bearer ${{ secrets.VERCEL_TOKEN }}" \
+          "https://api.vercel.com/v6/deployments?projectId=${{ secrets.VERCEL_PROJECT_ID }}&limit=1" | \
+          jq -r '.deployments[0].uid // ""')
+        
+        if [ -n "$DEPLOYMENT_ID" ]; then
+          echo "Deployment ID: $DEPLOYMENT_ID"
+          echo "deployment_id=$DEPLOYMENT_ID" >> $GITHUB_OUTPUT
+          
+          # Get build logs
+          LOGS=$(curl -s -H "Authorization: Bearer ${{ secrets.VERCEL_TOKEN }}" \
+            "https://api.vercel.com/v6/deployments/$DEPLOYMENT_ID/events" | \
+            jq -r '.events[] | select(.type == "stdout" or .type == "stderr") | .payload.text' | \
+            tr '\n' ' ')
+          
+          echo "logs<<EOF" >> $GITHUB_OUTPUT
+          echo "$LOGS" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+        fi
+
+    - name: Analyze and fix TypeScript errors
+      if: steps.check-vercel.outputs.needs_check == 'true'
+      run: |
+        echo "Analyzing deployment logs for TypeScript errors..."
+        
+        # Check for common TypeScript errors and fix them
+        if echo "${{ steps.get-logs.outputs.logs }}" | grep -q "Type error:"; then
+          echo "TypeScript errors detected, running auto-fix..."
+          
+          # Run the auto-fix script
+          node scripts/auto-fix-typescript.js "${{ steps.get-logs.outputs.logs }}"
+          
+          # Check if any files were modified
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "Files were modified, committing fixes..."
+            git config --local user.email "action@github.com"
+            git config --local user.name "GitHub Action"
+            git add .
+            git commit -m "🤖 Auto-fix: Resolve TypeScript compilation errors
+
+            - Automatically fixed TypeScript errors detected in Vercel deployment
+            - Errors were analyzed and resolved by GitHub Actions
+            - Deployment should now succeed"
+            git push origin main
+            echo "✅ Fixes committed and pushed!"
+          else
+            echo "No fixes needed or no files were modified."
+          fi
+        else
+          echo "No TypeScript errors detected in logs."
+        fi
+
+    - name: Trigger new deployment
+      if: steps.check-vercel.outputs.needs_check == 'true'
+      run: |
+        echo "Triggering new Vercel deployment..."
+        # Trigger a new deployment by making a small change
+        echo "# Auto-trigger deployment $(date)" >> .github/DEPLOYMENT_TRIGGER.md
+        git add .github/DEPLOYMENT_TRIGGER.md
+        git commit -m "🔄 Trigger new deployment after auto-fix" || true
+        git push origin main || true
+
+    - name: Notify on success
+      if: steps.check-vercel.outputs.status == 'READY'
+      run: |
+        echo "✅ Deployment successful!"
+        echo "Your shuk.info demo is live and ready!"
+
+    - name: Notify on failure
+      if: steps.check-vercel.outputs.status == 'ERROR'
+      run: |
+        echo "❌ Deployment failed!"
+        echo "Check the logs above for details."
+        exit 1

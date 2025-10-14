@@ -1,0 +1,205 @@
+#!/usr/bin/env node
+
+/**
+ * Auto-Fix TypeScript Errors Script
+ * 
+ * This script automatically detects and fixes common TypeScript errors
+ * found in Vercel deployment logs.
+ */
+
+const fs = require('fs');
+const path = require('path');
+const { execSync } = require('child_process');
+
+// Get deployment logs from command line argument
+const deploymentLogs = process.argv[2] || '';
+
+console.log('🔍 Analyzing TypeScript errors...');
+
+// Common error patterns and their fixes
+const errorPatterns = [
+  {
+    pattern: /Type error: Property '(\w+)' does not exist on type '(\w+)'/,
+    fix: (match, property, type) => {
+      console.log(`🔧 Fixing: Property '${property}' does not exist on type '${type}'`);
+      return fixMissingProperty(property, type);
+    }
+  },
+  {
+    pattern: /Type error: Type '([^']+)' is not assignable to type '([^']+)'/,
+    fix: (match, actualType, expectedType) => {
+      console.log(`🔧 Fixing: Type '${actualType}' is not assignable to type '${expectedType}'`);
+      return fixTypeMismatch(actualType, expectedType);
+    }
+  },
+  {
+    pattern: /Type error: Argument of type '([^']+)' is not assignable to parameter of type '([^']+)'/,
+    fix: (match, actualType, expectedType) => {
+      console.log(`🔧 Fixing: Argument type mismatch '${actualType}' -> '${expectedType}'`);
+      return fixArgumentTypeMismatch(actualType, expectedType);
+    }
+  },
+  {
+    pattern: /Type error: Property '(\w+)' is possibly 'undefined'/,
+    fix: (match, property) => {
+      console.log(`🔧 Fixing: Property '${property}' is possibly undefined`);
+      return fixUndefinedProperty(property);
+    }
+  },
+  {
+    pattern: /Type error: Type '([^']+)' is not comparable to type '([^']+)'/,
+    fix: (match, actualType, expectedType) => {
+      console.log(`🔧 Fixing: Type comparison error '${actualType}' vs '${expectedType}'`);
+      return fixTypeComparison(actualType, expectedType);
+    }
+  }
+];
+
+// Fix functions
+function fixMissingProperty(property, type) {
+  const fixes = [];
+  
+  // Common property fixes
+  if (property === 'totalAmount' && type === 'Order') {
+    fixes.push({
+      file: 'src/app/restaurant-dashboard/orders/page.tsx',
+      search: 'totalAmount',
+      replace: 'total'
+    });
+  }
+  
+  if (property === 'updateStatus' && type.includes('productsApi')) {
+    fixes.push({
+      file: 'src/app/restaurant-dashboard/menu/page.tsx',
+      search: 'productsApi.updateStatus',
+      replace: 'productsApi.update'
+    });
+  }
+  
+  return fixes;
+}
+
+function fixTypeMismatch(actualType, expectedType) {
+  const fixes = [];
+  
+  // String literal to enum fixes
+  if (actualType.includes("'") && expectedType.includes('Status')) {
+    const enumName = expectedType.replace('Status', '');
+    fixes.push({
+      file: 'src/app/restaurant-dashboard/page.tsx',
+      search: `'${actualType.replace(/'/g, '')}'`,
+      replace: `${enumName}Status.${actualType.replace(/'/g, '').toUpperCase()}`
+    });
+  }
+  
+  return fixes;
+}
+
+function fixArgumentTypeMismatch(actualType, expectedType) {
+  const fixes = [];
+  
+  // Date vs string fixes
+  if (actualType === 'Date' && expectedType === 'string') {
+    fixes.push({
+      file: 'src/app/restaurant-dashboard/orders/page.tsx',
+      search: 'const formatDateTime = (dateString: string)',
+      replace: 'const formatDateTime = (date: Date | string)'
+    });
+  }
+  
+  return fixes;
+}
+
+function fixUndefinedProperty(property) {
+  const fixes = [];
+  
+  // Add optional chaining
+  fixes.push({
+    file: 'src/app/restaurant-dashboard/orders/page.tsx',
+    search: `order.${property}`,
+    replace: `order.${property}?`
+  });
+  
+  return fixes;
+}
+
+function fixTypeComparison(actualType, expectedType) {
+  const fixes = [];
+  
+  // String literal to enum comparison fixes
+  if (actualType.includes("'") && expectedType.includes('Status')) {
+    const enumName = expectedType.replace('Status', '');
+    fixes.push({
+      file: 'src/app/restaurant-dashboard/page.tsx',
+      search: `status === '${actualType.replace(/'/g, '')}'`,
+      replace: `status === ${enumName}Status.${actualType.replace(/'/g, '').toUpperCase()}`
+    });
+  }
+  
+  return fixes;
+}
+
+// Apply fixes to files
+function applyFixes(fixes) {
+  let totalFixes = 0;
+  
+  fixes.forEach(fix => {
+    try {
+      const filePath = path.join(process.cwd(), fix.file);
+      
+      if (fs.existsSync(filePath)) {
+        let content = fs.readFileSync(filePath, 'utf8');
+        
+        if (content.includes(fix.search)) {
+          content = content.replace(new RegExp(fix.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'), fix.replace);
+          fs.writeFileSync(filePath, content);
+          console.log(`✅ Fixed: ${fix.file}`);
+          totalFixes++;
+        }
+      }
+    } catch (error) {
+      console.error(`❌ Error fixing ${fix.file}:`, error.message);
+    }
+  });
+  
+  return totalFixes;
+}
+
+// Main execution
+function main() {
+  if (!deploymentLogs) {
+    console.log('No deployment logs provided.');
+    return;
+  }
+  
+  console.log('📋 Deployment logs received, analyzing...');
+  
+  let allFixes = [];
+  
+  // Check each error pattern
+  errorPatterns.forEach(pattern => {
+    const matches = deploymentLogs.match(new RegExp(pattern.pattern.source, 'g'));
+    
+    if (matches) {
+      matches.forEach(match => {
+        const result = match.match(pattern.pattern);
+        if (result) {
+          const fixes = pattern.fix(result);
+          allFixes = allFixes.concat(fixes);
+        }
+      });
+    }
+  });
+  
+  if (allFixes.length > 0) {
+    console.log(`🔧 Found ${allFixes.length} potential fixes to apply...`);
+    const appliedFixes = applyFixes(allFixes);
+    console.log(`✅ Applied ${appliedFixes} fixes successfully!`);
+  } else {
+    console.log('ℹ️  No automatic fixes available for detected errors.');
+    console.log('📋 Manual review may be required.');
+  }
+}
+
+// Run the script
+main();
