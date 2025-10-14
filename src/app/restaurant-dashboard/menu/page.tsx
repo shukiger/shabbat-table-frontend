@@ -71,7 +71,7 @@ export default function MenuManagement() {
 
   const handleToggleProductStatus = async (productId: string, currentStatus: string) => {
     try {
-      const newStatus = currentStatus === ProductStatus.AVAILABLE ? ProductStatus.UNAVAILABLE : ProductStatus.AVAILABLE;
+      const newStatus = currentStatus === ProductStatus.AVAILABLE ? ProductStatus.OUT_OF_STOCK : ProductStatus.AVAILABLE;
       await productsApi.update(productId, { status: newStatus });
       setProducts(products.map(p => 
         p.id === productId ? { ...p, status: newStatus } : p
