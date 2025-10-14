@@ -20,7 +20,7 @@ import {
 } from '@heroicons/react/24/outline';
 
 export default function OrdersManagement() {
-  const { state } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const router = useRouter();
   const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
@@ -29,20 +29,20 @@ export default function OrdersManagement() {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
   useEffect(() => {
-    if (!state.isAuthenticated || state.user?.role !== UserRole.RESTAURANT_OWNER) {
+    if (!isAuthenticated || user?.role !== UserRole.RESTAURANT_OWNER) {
       router.push('/');
       return;
     }
 
     loadOrdersData();
-  }, [state.isAuthenticated, state.user]);
+  }, [isAuthenticated, user]);
 
   const loadOrdersData = async () => {
     try {
       setLoading(true);
       
       // Get restaurant owned by current user
-      const restaurantsResponse = await restaurantsApi.getByOwner(state.user!.id);
+      const restaurantsResponse = await restaurantsApi.getByOwner(user!.id);
       if (restaurantsResponse.data.length > 0) {
         const userRestaurant = restaurantsResponse.data[0];
         setRestaurant(userRestaurant);

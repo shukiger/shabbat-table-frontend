@@ -27,7 +27,7 @@ interface MenuItemForm {
 }
 
 export default function AddMenuItem() {
-  const { state } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const router = useRouter();
   const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
   const [loading, setLoading] = useState(true);
@@ -49,20 +49,20 @@ export default function AddMenuItem() {
   });
 
   useEffect(() => {
-    if (!state.isAuthenticated || state.user?.role !== UserRole.RESTAURANT_OWNER) {
+    if (!isAuthenticated || user?.role !== UserRole.RESTAURANT_OWNER) {
       router.push('/');
       return;
     }
 
     loadRestaurantData();
-  }, [state.isAuthenticated, state.user]);
+  }, [isAuthenticated, user]);
 
   const loadRestaurantData = async () => {
     try {
       setLoading(true);
       
       // Get restaurant owned by current user
-      const restaurantsResponse = await restaurantsApi.getByOwner(state.user!.id);
+      const restaurantsResponse = await restaurantsApi.getByOwner(user!.id);
       if (restaurantsResponse.data.length > 0) {
         setRestaurant(restaurantsResponse.data[0]);
       }

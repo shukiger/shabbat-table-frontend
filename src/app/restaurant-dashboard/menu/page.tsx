@@ -18,7 +18,7 @@ import {
 } from '@heroicons/react/24/outline';
 
 export default function MenuManagement() {
-  const { state } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const router = useRouter();
   const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
@@ -26,20 +26,20 @@ export default function MenuManagement() {
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | ''>('');
 
   useEffect(() => {
-    if (!state.isAuthenticated || state.user?.role !== UserRole.RESTAURANT_OWNER) {
+    if (!isAuthenticated || user?.role !== UserRole.RESTAURANT_OWNER) {
       router.push('/');
       return;
     }
 
     loadMenuData();
-  }, [state.isAuthenticated, state.user]);
+  }, [isAuthenticated, user]);
 
   const loadMenuData = async () => {
     try {
       setLoading(true);
       
       // Get restaurant owned by current user
-      const restaurantsResponse = await restaurantsApi.getByOwner(state.user!.id);
+      const restaurantsResponse = await restaurantsApi.getByOwner(user!.id);
       if (restaurantsResponse.data.length > 0) {
         const userRestaurant = restaurantsResponse.data[0];
         setRestaurant(userRestaurant);

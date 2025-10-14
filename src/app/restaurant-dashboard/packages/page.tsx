@@ -19,7 +19,7 @@ import {
 } from '@heroicons/react/24/outline';
 
 export default function PackageManagement() {
-  const { state } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const router = useRouter();
   const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
   const [packages, setPackages] = useState<Package[]>([]);
@@ -27,20 +27,20 @@ export default function PackageManagement() {
   const [showCreateForm, setShowCreateForm] = useState(false);
 
   useEffect(() => {
-    if (!state.isAuthenticated || state.user?.role !== UserRole.RESTAURANT_OWNER) {
+    if (!isAuthenticated || user?.role !== UserRole.RESTAURANT_OWNER) {
       router.push('/');
       return;
     }
 
     loadPackageData();
-  }, [state.isAuthenticated, state.user]);
+  }, [isAuthenticated, user]);
 
   const loadPackageData = async () => {
     try {
       setLoading(true);
       
       // Get restaurant owned by current user
-      const restaurantsResponse = await restaurantsApi.getByOwner(state.user!.id);
+      const restaurantsResponse = await restaurantsApi.getByOwner(user!.id);
       if (restaurantsResponse.data.length > 0) {
         const userRestaurant = restaurantsResponse.data[0];
         setRestaurant(userRestaurant);
