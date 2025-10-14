@@ -351,13 +351,13 @@ export default function OrdersManagement() {
                 <div>
                   <h3 className="font-medium text-gray-900 mb-2">Order Items</h3>
                   <div className="space-y-2">
-                    {selectedOrder.orderItems.map((item, index) => (
+                    {selectedOrder.orderItems?.map((item, index) => (
                       <div key={index} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
                         <div>
-                          <span className="font-medium">{item.quantity}x {item.product.name}</span>
-                          <p className="text-sm text-gray-600">{item.product.description}</p>
+                          <span className="font-medium">{item.quantity}x {item.product?.name || 'Unknown Item'}</span>
+                          <p className="text-sm text-gray-600">{item.product?.description || 'No description'}</p>
                         </div>
-                        <span className="font-medium">${(item.quantity * item.product.price).toFixed(2)}</span>
+                        <span className="font-medium">${(item.quantity * (item.product?.price || 0)).toFixed(2)}</span>
                       </div>
                     ))}
                   </div>
