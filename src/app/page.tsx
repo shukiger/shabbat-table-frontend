@@ -113,7 +113,10 @@ export default function HomePage() {
                 <span className="text-sm text-gray-700">Welcome, {user.firstName}!</span>
               ) : (
                 <button
-                  onClick={login}
+                  onClick={() => {
+                    // For demo purposes, use mock credentials
+                    login('demo@example.com', 'password123');
+                  }}
                   className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
                 >
                   Login

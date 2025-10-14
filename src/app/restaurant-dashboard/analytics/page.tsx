@@ -8,8 +8,8 @@ import {
   CurrencyDollarIcon, 
   ShoppingBagIcon, 
   UsersIcon,
-  TrendingUpIcon,
-  TrendingDownIcon,
+  ArrowUpIcon,
+  ArrowDownIcon,
   CalendarIcon,
   ClockIcon
 } from '@heroicons/react/24/outline';
@@ -194,9 +194,9 @@ export default function AnalyticsDashboard() {
                 </p>
                 <div className="flex items-center mt-2">
                   {analytics.revenue.change > 0 ? (
-                    <TrendingUpIcon className="h-4 w-4 text-green-500 mr-1" />
+                    <ArrowUpIcon className="h-4 w-4 text-green-500 mr-1" />
                   ) : (
-                    <TrendingDownIcon className="h-4 w-4 text-red-500 mr-1" />
+                    <ArrowDownIcon className="h-4 w-4 text-red-500 mr-1" />
                   )}
                   <span className={`text-sm ${
                     analytics.revenue.change > 0 ? 'text-green-600' : 'text-red-600'
@@ -218,9 +218,9 @@ export default function AnalyticsDashboard() {
                 <p className="text-2xl font-bold text-gray-900">{analytics.orders.total}</p>
                 <div className="flex items-center mt-2">
                   {analytics.orders.change > 0 ? (
-                    <TrendingUpIcon className="h-4 w-4 text-green-500 mr-1" />
+                    <ArrowUpIcon className="h-4 w-4 text-green-500 mr-1" />
                   ) : (
-                    <TrendingDownIcon className="h-4 w-4 text-red-500 mr-1" />
+                    <ArrowDownIcon className="h-4 w-4 text-red-500 mr-1" />
                   )}
                   <span className={`text-sm ${
                     analytics.orders.change > 0 ? 'text-green-600' : 'text-red-600'
@@ -242,9 +242,9 @@ export default function AnalyticsDashboard() {
                 <p className="text-2xl font-bold text-gray-900">{analytics.customers.total}</p>
                 <div className="flex items-center mt-2">
                   {analytics.customers.change > 0 ? (
-                    <TrendingUpIcon className="h-4 w-4 text-green-500 mr-1" />
+                    <ArrowUpIcon className="h-4 w-4 text-green-500 mr-1" />
                   ) : (
-                    <TrendingDownIcon className="h-4 w-4 text-red-500 mr-1" />
+                    <ArrowDownIcon className="h-4 w-4 text-red-500 mr-1" />
                   )}
                   <span className={`text-sm ${
                     analytics.customers.change > 0 ? 'text-green-600' : 'text-red-600'

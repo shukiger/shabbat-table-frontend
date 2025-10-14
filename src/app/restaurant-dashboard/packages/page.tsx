@@ -15,7 +15,7 @@ import {
   TrashIcon,
   EyeIcon,
   EyeSlashIcon,
-  PackageIcon
+  CubeIcon
 } from '@heroicons/react/24/outline';
 
 export default function PackageManagement() {
@@ -144,7 +144,7 @@ export default function PackageManagement() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <Card className="p-6">
             <div className="flex items-center">
-              <PackageIcon className="h-8 w-8 text-blue-600" />
+              <CubeIcon className="h-8 w-8 text-blue-600" />
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">Total Packages</p>
                 <p className="text-2xl font-semibold text-gray-900">{packages.length}</p>
@@ -164,7 +164,7 @@ export default function PackageManagement() {
           </Card>
           <Card className="p-6">
             <div className="flex items-center">
-              <PackageIcon className="h-8 w-8 text-yellow-600" />
+              <CubeIcon className="h-8 w-8 text-yellow-600" />
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">Total Orders</p>
                 <p className="text-2xl font-semibold text-gray-900">
@@ -175,7 +175,7 @@ export default function PackageManagement() {
           </Card>
           <Card className="p-6">
             <div className="flex items-center">
-              <PackageIcon className="h-8 w-8 text-purple-600" />
+              <CubeIcon className="h-8 w-8 text-purple-600" />
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">Avg Rating</p>
                 <p className="text-2xl font-semibold text-gray-900">
@@ -197,7 +197,7 @@ export default function PackageManagement() {
 
           {packages.length === 0 ? (
             <div className="p-8 text-center">
-              <PackageIcon className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+              <CubeIcon className="h-16 w-16 text-gray-400 mx-auto mb-4" />
               <h3 className="text-lg font-medium text-gray-900 mb-2">No packages yet</h3>
               <p className="text-gray-600 mb-4">
                 Create your first combo package to offer pre-configured Shabbat meals

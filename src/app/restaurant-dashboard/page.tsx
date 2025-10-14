@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { CuisineType, RestaurantStatus } from '../../types';
 import { useRouter } from 'next/navigation';
 import { AuthButton } from '../../components/AuthButton';
 import { 
@@ -38,8 +39,8 @@ export default function RestaurantDashboard() {
       id: 'demo-restaurant',
       name: 'Shabbat Delights',
       description: 'Premium kosher catering for Shabbat and special events',
-      cuisineType: 'kosher',
-      status: 'active',
+      cuisineType: CuisineType.KOSHER,
+      status: RestaurantStatus.ACTIVE,
       address: '123 Shabbat Street',
       city: 'New York',
       state: 'NY',
