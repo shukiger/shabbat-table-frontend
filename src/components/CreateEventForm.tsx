@@ -10,9 +10,12 @@ interface CreateEventDto {
   description?: string;
   date: string;
   time: string;
+  startTime: string;
+  endTime: string;
   location: string;
   maxAttendees?: number;
 }
+
 
 interface CreateEventFormProps {
   onSubmit: (data: CreateEventDto) => Promise<void>;

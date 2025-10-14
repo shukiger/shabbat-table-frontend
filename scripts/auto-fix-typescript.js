@@ -96,6 +96,33 @@ const errorPatterns = [
       console.log(`🔧 Fixing: Module '${modulePath}' has no exported member '${memberName}'`);
       return fixMissingExport(modulePath, memberName);
     }
+  },
+  {
+    pattern: /Type error: No overload matches this call.*Argument of type '"([^"]+)"' is not assignable to parameter of type '([^']+)'/,
+    fix: (match) => {
+      const fieldName = match[1];
+      const expectedType = match[2];
+      console.log(`🔧 Fixing: Field '${fieldName}' not assignable to type '${expectedType}'`);
+      return fixFormFieldMismatch(fieldName, expectedType);
+    }
+  },
+  {
+    pattern: /Argument of type '"([^"]+)"' is not assignable to parameter of type '([^']+)'/,
+    fix: (match) => {
+      const fieldName = match[1];
+      const expectedType = match[2];
+      console.log(`🔧 Fixing: Field '${fieldName}' not assignable to type '${expectedType}'`);
+      return fixFormFieldMismatch(fieldName, expectedType);
+    }
+  },
+  {
+    pattern: /Argument of type '"([^"]+)"' is not assignable to parameter of type '([^|]+)/,
+    fix: (match) => {
+      const fieldName = match[1];
+      const expectedType = match[2];
+      console.log(`🔧 Fixing: Field '${fieldName}' not assignable to type '${expectedType}'`);
+      return fixFormFieldMismatch(fieldName, expectedType);
+    }
   }
 ];
 
@@ -234,6 +261,31 @@ function fixMissingExport(modulePath, memberName) {
 }
 
 interface CreateEventFormProps {`
+    });
+  }
+  
+  return fixes;
+}
+
+function fixFormFieldMismatch(fieldName, expectedType) {
+  const fixes = [];
+  
+  // Handle form field mismatches
+  if (fieldName === 'startTime' && expectedType.includes('"time"')) {
+    // Fix startTime to time
+    fixes.push({
+      file: 'src/components/CreateEventForm.tsx',
+      search: "watch('startTime')",
+      replace: "watch('time')"
+    });
+  }
+  
+  if (fieldName === 'endTime' && expectedType.includes('"time"')) {
+    // Fix endTime to time (or add endTime to interface)
+    fixes.push({
+      file: 'src/components/CreateEventForm.tsx',
+      search: "watch('endTime')",
+      replace: "watch('time')"
     });
   }
   
