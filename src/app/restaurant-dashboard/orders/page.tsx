@@ -71,19 +71,19 @@ export default function OrdersManagement() {
     }
   };
 
-  const getStatusColor = (status: string) => {
+  const getStatusColor = (status: OrderStatus) => {
     switch (status) {
-      case 'PENDING':
+      case OrderStatus.PENDING:
         return 'bg-yellow-100 text-yellow-800';
-      case 'CONFIRMED':
+      case OrderStatus.CONFIRMED:
         return 'bg-blue-100 text-blue-800';
-      case 'IN_PREPARATION':
+      case OrderStatus.PREPARING:
         return 'bg-orange-100 text-orange-800';
-      case 'OUT_FOR_DELIVERY':
+      case OrderStatus.OUT_FOR_DELIVERY:
         return 'bg-purple-100 text-purple-800';
-      case 'DELIVERED':
+      case OrderStatus.DELIVERED:
         return 'bg-green-100 text-green-800';
-      case 'CANCELLED':
+      case OrderStatus.CANCELLED:
         return 'bg-red-100 text-red-800';
       default:
         return 'bg-gray-100 text-gray-800';
@@ -104,14 +104,14 @@ export default function OrdersManagement() {
 
   const getNextStatus = (currentStatus: OrderStatus): OrderStatus | null => {
     switch (currentStatus) {
-      case 'PENDING':
-        return 'CONFIRMED';
-      case 'CONFIRMED':
-        return 'IN_PREPARATION';
-      case 'IN_PREPARATION':
-        return 'OUT_FOR_DELIVERY';
-      case 'OUT_FOR_DELIVERY':
-        return 'DELIVERED';
+      case OrderStatus.PENDING:
+        return OrderStatus.CONFIRMED;
+      case OrderStatus.CONFIRMED:
+        return OrderStatus.PREPARING;
+      case OrderStatus.PREPARING:
+        return OrderStatus.OUT_FOR_DELIVERY;
+      case OrderStatus.OUT_FOR_DELIVERY:
+        return OrderStatus.DELIVERED;
       default:
         return null;
     }
@@ -257,19 +257,19 @@ export default function OrdersManagement() {
                         size="sm"
                         onClick={() => handleUpdateOrderStatus(order.id, getNextStatus(order.status)!)}
                       >
-                        {order.status === 'PENDING' && <CheckIcon className="h-4 w-4 mr-1" />}
-                        {order.status === 'CONFIRMED' && <ClockIcon className="h-4 w-4 mr-1" />}
-                        {order.status === 'IN_PREPARATION' && <TruckIcon className="h-4 w-4 mr-1" />}
-                        {order.status === 'OUT_FOR_DELIVERY' && <CheckIcon className="h-4 w-4 mr-1" />}
+                        {order.status === OrderStatus.PENDING && <CheckIcon className="h-4 w-4 mr-1" />}
+                        {order.status === OrderStatus.CONFIRMED && <ClockIcon className="h-4 w-4 mr-1" />}
+                        {order.status === OrderStatus.PREPARING && <TruckIcon className="h-4 w-4 mr-1" />}
+                        {order.status === OrderStatus.OUT_FOR_DELIVERY && <CheckIcon className="h-4 w-4 mr-1" />}
                         {formatStatus(getNextStatus(order.status)!)}
                       </Button>
                     )}
                     
-                    {order.status === 'PENDING' && (
+                    {order.status === OrderStatus.PENDING && (
                       <Button
                         variant="danger"
                         size="sm"
-                        onClick={() => handleUpdateOrderStatus(order.id, 'CANCELLED')}
+                        onClick={() => handleUpdateOrderStatus(order.id, OrderStatus.CANCELLED)}
                       >
                         <XMarkIcon className="h-4 w-4 mr-1" />
                         Cancel
