@@ -32,7 +32,7 @@ export default function DeliveryMap({
   useEffect(() => {
     // Load Google Maps API
     const loadGoogleMaps = () => {
-      if (window.google && window.google.maps) {
+      if ((window as any).google && (window as any).google.maps) {
         setMapLoaded(true);
         return;
       }
@@ -69,7 +69,7 @@ export default function DeliveryMap({
     }
 
     // Initialize map
-    const map = new window.google.maps.Map(mapRef.current, {
+    const map = new (window as any).google.maps.Map(mapRef.current, {
       center: { lat: restaurantLocation.lat, lng: restaurantLocation.lng },
       zoom: 13,
       styles: [
@@ -82,7 +82,7 @@ export default function DeliveryMap({
     });
 
     // Add restaurant marker
-    const restaurantMarker = new window.google.maps.Marker({
+    const restaurantMarker = new (window as any).google.maps.Marker({
       position: { lat: restaurantLocation.lat, lng: restaurantLocation.lng },
       map,
       title: restaurantLocation.name,
@@ -93,14 +93,14 @@ export default function DeliveryMap({
             <path d="M16 8C12.69 8 10 10.69 10 14C10 18 16 24 16 24C16 24 22 18 22 14C22 10.69 19.31 8 16 8ZM16 16C14.9 16 14 15.1 14 14C14 12.9 14.9 12 16 12C17.1 12 18 12.9 18 14C18 15.1 17.1 16 16 16Z" fill="white"/>
           </svg>
         `),
-        scaledSize: new window.google.maps.Size(32, 32),
-        anchor: new window.google.maps.Point(16, 16),
+        scaledSize: new (window as any).google.maps.Size(32, 32),
+        anchor: new (window as any).google.maps.Point(16, 16),
       },
     });
 
     // Add delivery location marker if available
     if (deliveryLocation) {
-      const deliveryMarker = new window.google.maps.Marker({
+      const deliveryMarker = new (window as any).google.maps.Marker({
         position: { lat: deliveryLocation.lat, lng: deliveryLocation.lng },
         map,
         title: deliveryLocation.name,
@@ -111,14 +111,14 @@ export default function DeliveryMap({
               <path d="M16 8C12.69 8 10 10.69 10 14C10 18 16 24 16 24C16 24 22 18 22 14C22 10.69 19.31 8 16 8ZM16 16C14.9 16 14 15.1 14 14C14 12.9 14.9 12 16 12C17.1 12 18 12.9 18 14C18 15.1 17.1 16 16 16Z" fill="white"/>
             </svg>
           `),
-          scaledSize: new window.google.maps.Size(32, 32),
-          anchor: new window.google.maps.Point(16, 16),
+          scaledSize: new (window as any).google.maps.Size(32, 32),
+          anchor: new (window as any).google.maps.Point(16, 16),
         },
       });
 
       // Draw route between restaurant and delivery location
-      const directionsService = new window.google.maps.DirectionsService();
-      const directionsRenderer = new window.google.maps.DirectionsRenderer({
+      const directionsService = new (window as any).google.maps.DirectionsService();
+      const directionsRenderer = new (window as any).google.maps.DirectionsRenderer({
         map,
         suppressMarkers: true,
         polylineOptions: {
@@ -131,7 +131,7 @@ export default function DeliveryMap({
         {
           origin: { lat: restaurantLocation.lat, lng: restaurantLocation.lng },
           destination: { lat: deliveryLocation.lat, lng: deliveryLocation.lng },
-          travelMode: window.google.maps.TravelMode.DRIVING,
+          travelMode: (window as any).google.maps.TravelMode.DRIVING,
         },
         (result, status) => {
           if (status === 'OK') {
@@ -143,7 +143,7 @@ export default function DeliveryMap({
 
     // Add current location marker for delivery tracking
     if (currentLocation && isDelivery) {
-      const currentMarker = new window.google.maps.Marker({
+      const currentMarker = new (window as any).google.maps.Marker({
         position: { lat: currentLocation.lat, lng: currentLocation.lng },
         map,
         title: currentLocation.name,
@@ -154,14 +154,14 @@ export default function DeliveryMap({
               <path d="M16 8C12.69 8 10 10.69 10 14C10 18 16 24 16 24C16 24 22 18 22 14C22 10.69 19.31 8 16 8ZM16 16C14.9 16 14 15.1 14 14C14 12.9 14.9 12 16 12C17.1 12 18 12.9 18 14C18 15.1 17.1 16 16 16Z" fill="white"/>
             </svg>
           `),
-          scaledSize: new window.google.maps.Size(32, 32),
-          anchor: new window.google.maps.Point(16, 16),
+          scaledSize: new (window as any).google.maps.Size(32, 32),
+          anchor: new (window as any).google.maps.Point(16, 16),
         },
       });
     }
 
     // Add info windows
-    const restaurantInfoWindow = new window.google.maps.InfoWindow({
+    const restaurantInfoWindow = new (window as any).google.maps.InfoWindow({
       content: `
         <div style="padding: 8px;">
           <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: bold;">${restaurantLocation.name}</h3>
@@ -175,7 +175,7 @@ export default function DeliveryMap({
     });
 
     if (deliveryLocation) {
-      const deliveryInfoWindow = new window.google.maps.InfoWindow({
+      const deliveryInfoWindow = new (window as any).google.maps.InfoWindow({
         content: `
           <div style="padding: 8px;">
             <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: bold;">${deliveryLocation.name}</h3>

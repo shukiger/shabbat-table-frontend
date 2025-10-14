@@ -141,6 +141,14 @@ const errorPatterns = [
       console.log(`🔧 Fixing: Property '${propertyName}' does not exist on type '${componentType}'`);
       return fixComponentPropError(propertyName, componentType);
     }
+  },
+  {
+    pattern: /Property '([^']+)' does not exist on type 'Window & typeof globalThis'/,
+    fix: (match) => {
+      const propertyName = match[1];
+      console.log(`🔧 Fixing: Property '${propertyName}' does not exist on type 'Window & typeof globalThis'`);
+      return fixWindowPropertyError(propertyName);
+    }
   }
 ];
 
@@ -358,6 +366,22 @@ function fixComponentPropError(propertyName, componentType) {
       file: 'src/components/CreateEventForm.tsx',
       search: 'loading={loading}',
       replace: 'disabled={loading}'
+    });
+  }
+  
+  return fixes;
+}
+
+function fixWindowPropertyError(propertyName) {
+  const fixes = [];
+  
+  // Handle Google Maps API window property errors
+  if (propertyName === 'google') {
+    // Add type assertion to fix the window.google property
+    fixes.push({
+      file: 'src/components/DeliveryMap.tsx',
+      search: 'window.google',
+      replace: '(window as any).google'
     });
   }
   
