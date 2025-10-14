@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useCart } from '../../contexts/CartContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { restaurantsApi } from '../../services/api';
-import { Restaurant, CuisineType } from '../../types';
+import { Restaurant, CuisineType, RestaurantStatus } from '../../types';
 import { KosherBadge } from '../../components/KosherBadge';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
 import { Header } from '../../components/Header';
@@ -46,7 +46,7 @@ export default function DemoPage() {
           name: 'Shabbat Delights Catering',
           description: 'Premium kosher catering specializing in Shabbat events, Bar/Bat Mitzvahs, and special occasions',
           cuisineType: CuisineType.KOSHER,
-          status: 'active',
+          status: RestaurantStatus.ACTIVE,
           address: '456 Shabbat Avenue',
           city: 'New York',
           state: 'NY',
@@ -70,7 +70,7 @@ export default function DemoPage() {
           name: 'Kosher Elegance Events',
           description: 'Luxury kosher catering for the most special Shabbat celebrations and life cycle events',
           cuisineType: CuisineType.KOSHER,
-          status: 'active',
+          status: RestaurantStatus.ACTIVE,
           address: '789 Event Plaza',
           city: 'Brooklyn',
           state: 'NY',
@@ -94,7 +94,7 @@ export default function DemoPage() {
           name: 'Maria\'s Italian Kitchen',
           description: 'Authentic Italian cuisine with fresh ingredients and traditional recipes',
           cuisineType: CuisineType.ITALIAN,
-          status: 'active',
+          status: RestaurantStatus.ACTIVE,
           address: '123 Main St',
           city: 'New York',
           state: 'NY',
