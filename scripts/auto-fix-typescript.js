@@ -20,14 +20,18 @@ console.log('🔍 Analyzing TypeScript errors...');
 const errorPatterns = [
   {
     pattern: /Type error: Property '(\w+)' does not exist on type '(\w+)'/,
-    fix: (match, property, type) => {
+    fix: (match) => {
+      const property = match[1];
+      const type = match[2];
       console.log(`🔧 Fixing: Property '${property}' does not exist on type '${type}'`);
       return fixMissingProperty(property, type);
     }
   },
   {
     pattern: /Property '(\w+)' does not exist on type '(\w+)'/,
-    fix: (match, property, type) => {
+    fix: (match) => {
+      const property = match[1];
+      const type = match[2];
       console.log(`🔧 Fixing: Property '${property}' does not exist on type '${type}'`);
       return fixMissingProperty(property, type);
     }
