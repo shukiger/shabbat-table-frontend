@@ -381,7 +381,7 @@ export default function CheckoutPage() {
                       {item.quantity}x {item.name}
                     </span>
                     <span className="font-medium">
-                      ${(item.unitPrice * item.quantity).toFixed(2)}
+                      ${(item.price * item.quantity).toFixed(2)}
                     </span>
                   </div>
                 ))}

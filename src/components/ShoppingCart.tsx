@@ -8,7 +8,7 @@ export function ShoppingCart() {
 
   if (!isCartOpen) return null;
 
-  const total = items.reduce((sum, item) => sum + (item.unitPrice * item.quantity), 0);
+  const total = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
