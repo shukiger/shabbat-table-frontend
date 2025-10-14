@@ -18,7 +18,9 @@
     "shuk:build": "cp next.config.shuk.js next.config.js && npm run build",
     "shuk:deploy": "npm run shuk:build && npx vercel --prod --name shuk-info",
     "shuk:minimal": "cp next.config.minimal.js next.config.js && npm run build",
-    "shuk:deploy-minimal": "npm run shuk:minimal && npx vercel --prod --name shuk-info"
+    "shuk:deploy-minimal": "npm run shuk:minimal && npx vercel --prod --name shuk-info",
+    "shuk:production": "cp next.config.production.js next.config.js && npm run build",
+    "shuk:deploy-production": "npm run shuk:production && npx vercel --prod --name shuk-info"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.7",
