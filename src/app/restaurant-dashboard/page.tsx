@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { CuisineType, RestaurantStatus, OrderStatus, Order, Restaurant, OrderItem } from '../../types';
+import { CuisineType, RestaurantStatus, OrderStatus, Order, Restaurant, OrderItem, UserRole, UserStatus } from '../../types';
 import { useRouter } from 'next/navigation';
 import { AuthButton } from '../../components/AuthButton';
 import { 
@@ -68,8 +68,11 @@ export default function RestaurantDashboard() {
         lastName: 'Cohen',
         email: 'sarah@shabbatdelights.com',
         phone: '+1-555-SHABBAT',
-        role: 'restaurant_owner',
-        status: 'active'
+        role: UserRole.RESTAURANT_OWNER,
+        status: UserStatus.ACTIVE,
+        emailVerified: true,
+        createdAt: new Date(),
+        updatedAt: new Date()
       }
     };
     
