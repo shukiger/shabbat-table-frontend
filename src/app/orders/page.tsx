@@ -184,7 +184,7 @@ export default function OrderHistoryPage() {
                           <span className="text-gray-600">
                             {item.quantity}x {item.product?.name || 'Unknown Item'}
                           </span>
-                          <span className="text-gray-900">${(item.price * item.quantity).toFixed(2)}</span>
+                          <span className="text-gray-900">${(item.unitPrice * item.quantity).toFixed(2)}</span>
                         </div>
                       ))}
                       {order.orderItems.length > 3 && (
@@ -249,7 +249,7 @@ export default function OrderHistoryPage() {
                             <p className="text-sm text-gray-500">Note: {item.specialInstructions}</p>
                           )}
                         </div>
-                        <p className="text-sm font-semibold text-gray-900">${(item.price * item.quantity).toFixed(2)}</p>
+                        <p className="text-sm font-semibold text-gray-900">${(item.unitPrice * item.quantity).toFixed(2)}</p>
                       </div>
                     ))}
                   </div>
@@ -260,7 +260,7 @@ export default function OrderHistoryPage() {
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-600">Subtotal</span>
                       <span className="text-gray-900">
-                        ${(selectedOrder.orderItems?.reduce((sum, item) => sum + (item.price * item.quantity), 0) || 0).toFixed(2)}
+                        ${(selectedOrder.orderItems?.reduce((sum, item) => sum + (item.unitPrice * item.quantity), 0) || 0).toFixed(2)}
                       </span>
                     </div>
                     <div className="flex justify-between text-sm">

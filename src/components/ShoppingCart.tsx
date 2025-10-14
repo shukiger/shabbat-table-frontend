@@ -8,7 +8,7 @@ export function ShoppingCart() {
 
   if (!isCartOpen) return null;
 
-  const total = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const total = items.reduce((sum, item) => sum + (item.unitPrice * item.quantity), 0);
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
@@ -31,7 +31,7 @@ export function ShoppingCart() {
                   <div key={item.id} className="flex items-center space-x-4 p-3 border rounded">
                     <div className="flex-1">
                       <h3 className="font-medium">{item.name}</h3>
-                      <p className="text-gray-600">${item.price}</p>
+                      <p className="text-gray-600">${item.unitPrice}</p>
                     </div>
                     <div className="flex items-center space-x-2">
                       <button

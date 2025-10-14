@@ -243,7 +243,7 @@ export default function OrderTracker({
                 <span className="text-sm text-gray-700">{item.name}</span>
               </div>
               <span className="text-sm font-medium text-gray-900">
-                ${(item.price * item.quantity).toFixed(2)}
+                ${(item.unitPrice * item.quantity).toFixed(2)}
               </span>
             </div>
           ))}

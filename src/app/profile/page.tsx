@@ -309,7 +309,7 @@ export default function ProfilePage() {
                           {order.items.map((item, index) => (
                             <div key={index} className="flex justify-between text-sm">
                               <span>{item.quantity}x {item.name}</span>
-                              <span>${(item.price * item.quantity).toFixed(2)}</span>
+                              <span>${(item.unitPrice * item.quantity).toFixed(2)}</span>
                             </div>
                           ))}
                           <div className="border-t pt-2 flex justify-between font-semibold">
@@ -348,7 +348,7 @@ export default function ProfilePage() {
                       <h4 className="font-semibold text-gray-900">{item.name}</h4>
                       <p className="text-sm text-gray-600">{item.restaurant}</p>
                       <div className="flex items-center justify-between mt-2">
-                        <span className="font-semibold">${item.price}</span>
+                        <span className="font-semibold">${item.unitPrice}</span>
                         <Button size="sm">Add to Cart</Button>
                       </div>
                     </Card>
