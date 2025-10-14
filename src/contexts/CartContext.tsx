@@ -68,7 +68,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   const getSubtotal = () => {
-    return items.reduce((total, item) => total + (item.unitPrice * item.quantity), 0);
+    return items.reduce((total, item) => total + (item.price * item.quantity), 0);
   };
 
   const getDeliveryFee = () => {

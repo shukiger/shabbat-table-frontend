@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useCart } from '../contexts/CartContext';
 import { useAuth } from '../contexts/AuthContext';
 import { restaurantsApi } from '../services/api';
-import { Restaurant } from '../types';
+import { Restaurant, CuisineType, RestaurantStatus } from '../types';
 import { KosherBadge } from '../components/KosherBadge';
 import AdvancedSearch from '../components/AdvancedSearch';
 import NotificationBell from '../components/NotificationBell';
@@ -38,8 +38,8 @@ export default function HomePage() {
           id: '1',
           name: 'Shabbat Delights',
           description: 'Premium kosher catering specializing in Shabbat meals',
-          cuisineType: 'kosher',
-          status: 'active',
+          cuisineType: CuisineType.KOSHER,
+          status: RestaurantStatus.ACTIVE,
           address: '123 Shabbat Street',
           city: 'New York',
           state: 'NY',
