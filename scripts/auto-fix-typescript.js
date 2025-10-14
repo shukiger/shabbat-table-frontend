@@ -186,6 +186,16 @@ function fixReactNodeError(actualType) {
     });
   }
   
+  // Handle other object -> ReactNode errors
+  if (actualType.includes('| undefined') && !actualType.includes('string') && !actualType.includes('number')) {
+    const objectType = actualType.split(' |')[0];
+    fixes.push({
+      file: 'src/app/profile/page.tsx',
+      search: `{item.${objectType.toLowerCase()}}`,
+      replace: `{item.${objectType.toLowerCase()}?.name || 'Unknown ${objectType}'}`
+    });
+  }
+  
   return fixes;
 }
 

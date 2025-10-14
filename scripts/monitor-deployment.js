@@ -54,6 +54,63 @@ try {
     
     if (deployment.state === 'ERROR') {
       console.log('\n❌ Deployment failed!');
+      console.log('🔍 Fetching build logs to identify errors...');
+      
+      try {
+        // Fetch build logs
+        const logsInfo = execSync(
+          `curl -s -H "Authorization: Bearer ${process.env.VERCEL_TOKEN}" \
+          "https://api.vercel.com/v1/deployments/${deployment.uid}/events"`,
+          { encoding: 'utf8' }
+        );
+        
+        const logs = JSON.parse(logsInfo);
+        let errorLogs = '';
+        
+        // Extract error messages from logs
+        logs.forEach(log => {
+          if (log.type === 'stdout' || log.type === 'stderr') {
+            if (log.payload && log.payload.text) {
+              const text = log.payload.text;
+              if (text.includes('Type error:') || text.includes('Failed to compile') || text.includes('Error:')) {
+                errorLogs += text + '\n';
+              }
+            }
+          }
+        });
+        
+        if (errorLogs) {
+          console.log('📋 Found TypeScript errors in build logs:');
+          console.log(errorLogs);
+          
+          // Pass errors to auto-fix script
+          console.log('\n🔧 Running auto-fix script...');
+          const { spawn } = require('child_process');
+          const autoFix = spawn('node', ['scripts/auto-fix-typescript.js', errorLogs]);
+          
+          autoFix.stdout.on('data', (data) => {
+            console.log(data.toString());
+          });
+          
+          autoFix.stderr.on('data', (data) => {
+            console.error(data.toString());
+          });
+          
+          autoFix.on('close', (code) => {
+            if (code === 0) {
+              console.log('✅ Auto-fix script completed successfully');
+              console.log('🚀 GitHub Actions will commit and deploy the fixes');
+            } else {
+              console.log('⚠️ Auto-fix script completed with warnings');
+            }
+          });
+        } else {
+          console.log('⚠️ No TypeScript errors found in logs');
+        }
+      } catch (logError) {
+        console.log('⚠️ Could not fetch build logs:', logError.message);
+      }
+      
       console.log('🔧 GitHub Actions will automatically attempt to fix the issues.');
       console.log('📋 Check the Actions tab in your GitHub repository for progress.');
     } else if (deployment.state === 'READY') {
