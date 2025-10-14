@@ -87,6 +87,15 @@ const errorPatterns = [
       console.log(`🔧 Fixing: Type '${actualType}' not assignable to ReactNode`);
       return fixReactNodeError(actualType);
     }
+  },
+  {
+    pattern: /Type error: Module '([^']+)' has no exported member '([^']+)'/,
+    fix: (match) => {
+      const modulePath = match[1];
+      const memberName = match[2];
+      console.log(`🔧 Fixing: Module '${modulePath}' has no exported member '${memberName}'`);
+      return fixMissingExport(modulePath, memberName);
+    }
   }
 ];
 
@@ -193,6 +202,38 @@ function fixReactNodeError(actualType) {
       file: 'src/app/profile/page.tsx',
       search: `{item.${objectType.toLowerCase()}}`,
       replace: `{item.${objectType.toLowerCase()}?.name || 'Unknown ${objectType}'}`
+    });
+  }
+  
+  return fixes;
+}
+
+function fixMissingExport(modulePath, memberName) {
+  const fixes = [];
+  
+  // Handle missing CreateEventDto export
+  if (memberName === 'CreateEventDto' && modulePath.includes('@/types')) {
+    // Option 1: Remove the import and create a local interface
+    fixes.push({
+      file: 'src/components/CreateEventForm.tsx',
+      search: `import { ${memberName} } from '${modulePath}';`,
+      replace: `// import { ${memberName} } from '${modulePath}'; // Removed - not exported`
+    });
+    
+    // Option 2: Add the interface definition locally
+    fixes.push({
+      file: 'src/components/CreateEventForm.tsx',
+      search: 'interface CreateEventFormProps {',
+      replace: `interface ${memberName} {
+  title: string;
+  description?: string;
+  date: string;
+  time: string;
+  location: string;
+  maxAttendees?: number;
+}
+
+interface CreateEventFormProps {`
     });
   }
   

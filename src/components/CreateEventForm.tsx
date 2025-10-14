@@ -3,7 +3,16 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Button } from './Button';
-import { CreateEventDto } from '@/types';
+// import { CreateEventDto } from '@/types'; // Removed - not exported
+
+interface CreateEventDto {
+  title: string;
+  description?: string;
+  date: string;
+  time: string;
+  location: string;
+  maxAttendees?: number;
+}
 
 interface CreateEventFormProps {
   onSubmit: (data: CreateEventDto) => Promise<void>;
