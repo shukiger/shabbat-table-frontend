@@ -347,7 +347,7 @@ export default function ProfilePage() {
                         />
                       </div>
                       <h4 className="font-semibold text-gray-900">{item.name}</h4>
-                      <p className="text-sm text-gray-600">{item.restaurant}</p>
+                      <p className="text-sm text-gray-600">{item.restaurant?.name || 'Unknown Restaurant'}</p>
                       <div className="flex items-center justify-between mt-2">
                         <span className="font-semibold">${item.price}</span>
                         <Button size="sm">Add to Cart</Button>

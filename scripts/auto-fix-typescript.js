@@ -47,30 +47,45 @@ const errorPatterns = [
   },
   {
     pattern: /Type error: Type '([^']+)' is not assignable to type '([^']+)'/,
-    fix: (match, actualType, expectedType) => {
+    fix: (match) => {
+      const actualType = match[1];
+      const expectedType = match[2];
       console.log(`🔧 Fixing: Type '${actualType}' is not assignable to type '${expectedType}'`);
       return fixTypeMismatch(actualType, expectedType);
     }
   },
   {
     pattern: /Type error: Argument of type '([^']+)' is not assignable to parameter of type '([^']+)'/,
-    fix: (match, actualType, expectedType) => {
+    fix: (match) => {
+      const actualType = match[1];
+      const expectedType = match[2];
       console.log(`🔧 Fixing: Argument type mismatch '${actualType}' -> '${expectedType}'`);
       return fixArgumentTypeMismatch(actualType, expectedType);
     }
   },
   {
     pattern: /Type error: Property '(\w+)' is possibly 'undefined'/,
-    fix: (match, property) => {
+    fix: (match) => {
+      const property = match[1];
       console.log(`🔧 Fixing: Property '${property}' is possibly undefined`);
       return fixUndefinedProperty(property);
     }
   },
   {
     pattern: /Type error: Type '([^']+)' is not comparable to type '([^']+)'/,
-    fix: (match, actualType, expectedType) => {
+    fix: (match) => {
+      const actualType = match[1];
+      const expectedType = match[2];
       console.log(`🔧 Fixing: Type comparison error '${actualType}' vs '${expectedType}'`);
       return fixTypeComparison(actualType, expectedType);
+    }
+  },
+  {
+    pattern: /Type error: Type '([^']+)' is not assignable to type 'ReactNode'/,
+    fix: (match) => {
+      const actualType = match[1];
+      console.log(`🔧 Fixing: Type '${actualType}' not assignable to ReactNode`);
+      return fixReactNodeError(actualType);
     }
   }
 ];
@@ -153,6 +168,21 @@ function fixTypeComparison(actualType, expectedType) {
       file: 'src/app/restaurant-dashboard/page.tsx',
       search: `status === '${actualType.replace(/'/g, '')}'`,
       replace: `status === ${enumName}Status.${actualType.replace(/'/g, '').toUpperCase()}`
+    });
+  }
+  
+  return fixes;
+}
+
+function fixReactNodeError(actualType) {
+  const fixes = [];
+  
+  // Handle Restaurant | undefined -> ReactNode errors
+  if (actualType.includes('Restaurant') && actualType.includes('undefined')) {
+    fixes.push({
+      file: 'src/app/profile/page.tsx',
+      search: '{item.restaurant}',
+      replace: '{item.restaurant?.name || \'Unknown Restaurant\'}'
     });
   }
   
