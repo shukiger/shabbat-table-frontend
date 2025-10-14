@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
+import { Product } from '../../types';
 import { Card } from '../../components/Card';
 import { Button } from '../../components/Button';
 import { AuthButton } from '../../components/AuthButton';
@@ -60,7 +61,7 @@ export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState<'profile' | 'orders' | 'favorites' | 'settings'>('profile');
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
-  const [favorites, setFavorites] = useState<any[]>([]);
+  const [favorites, setFavorites] = useState<Product[]>([]);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -127,14 +128,14 @@ export default function ProfilePage() {
         restaurant: 'Shabbat Delights',
         price: 12.99,
         image: '/api/placeholder/150/150'
-      },
+      } as Product,
       {
         id: '2',
         name: 'Brisket',
         restaurant: 'Shabbat Delights',
         price: 24.99,
         image: '/api/placeholder/150/150'
-      }
+      } as Product
     ]);
   };
 

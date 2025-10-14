@@ -179,7 +179,7 @@ export default function OrderHistoryPage() {
                   <div className="border-t border-gray-200 pt-4">
                     <h4 className="text-sm font-medium text-gray-900 mb-2">Order Items:</h4>
                     <div className="space-y-1">
-                      {order.orderItems.slice(0, 3).map((item, index) => (
+                      {order.orderItems?.slice(0, 3).map((item, index) => (
                         <div key={index} className="flex justify-between text-sm">
                           <span className="text-gray-600">
                             {item.quantity}x {item.product?.name || 'Unknown Item'}
@@ -187,8 +187,8 @@ export default function OrderHistoryPage() {
                           <span className="text-gray-900">${(item.unitPrice * item.quantity).toFixed(2)}</span>
                         </div>
                       ))}
-                      {order.orderItems.length > 3 && (
-                        <p className="text-sm text-gray-500">+{order.orderItems.length - 3} more items</p>
+                      {(order.orderItems?.length || 0) > 3 && (
+                        <p className="text-sm text-gray-500">+{(order.orderItems?.length || 0) - 3} more items</p>
                       )}
                     </div>
                   </div>
