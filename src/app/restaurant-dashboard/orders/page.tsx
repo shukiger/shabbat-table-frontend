@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useRouter } from 'next/navigation';
 import { restaurantsApi, ordersApi } from '../../../services/api';
-import { Restaurant, Order, OrderStatus } from '../../../types';
+import { Restaurant, Order, OrderStatus, UserRole } from '../../../types';
 import { Button } from '../../../components/Button';
 import { Card } from '../../../components/Card';
 import { AuthButton } from '../../../components/AuthButton';
@@ -29,7 +29,7 @@ export default function OrdersManagement() {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
   useEffect(() => {
-    if (!state.isAuthenticated || state.user?.role !== 'RESTAURANT_OWNER') {
+    if (!state.isAuthenticated || state.user?.role !== UserRole.RESTAURANT_OWNER) {
       router.push('/');
       return;
     }

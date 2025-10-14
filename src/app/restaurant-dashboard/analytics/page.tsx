@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../../contexts/AuthContext';
+import { UserRole } from '../../../types';
 import { 
   ChartBarIcon, 
   CurrencyDollarIcon, 
@@ -58,7 +59,7 @@ export default function AnalyticsDashboard() {
   const [timeRange, setTimeRange] = useState<'week' | 'month' | 'year'>('week');
 
   useEffect(() => {
-    if (!isAuthenticated || user?.role !== 'RESTAURANT_OWNER') {
+    if (!isAuthenticated || user?.role !== UserRole.RESTAURANT_OWNER) {
       router.push('/');
       return;
     }

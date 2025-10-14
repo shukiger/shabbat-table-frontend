@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useRouter } from 'next/navigation';
 import { restaurantsApi, packagesApi } from '../../../services/api';
-import { Restaurant, Package } from '../../../types';
+import { Restaurant, Package, UserRole } from '../../../types';
 import { Button } from '../../../components/Button';
 import { Card } from '../../../components/Card';
 import { AuthButton } from '../../../components/AuthButton';
@@ -27,7 +27,7 @@ export default function PackageManagement() {
   const [showCreateForm, setShowCreateForm] = useState(false);
 
   useEffect(() => {
-    if (!state.isAuthenticated || state.user?.role !== 'RESTAURANT_OWNER') {
+    if (!state.isAuthenticated || state.user?.role !== UserRole.RESTAURANT_OWNER) {
       router.push('/');
       return;
     }
