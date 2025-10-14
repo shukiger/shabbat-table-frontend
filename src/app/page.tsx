@@ -52,7 +52,7 @@ export default function HomePage() {
           estimatedDeliveryTime: 45,
           isDeliveryAvailable: true,
           isPickupAvailable: true,
-          kosherLevel: 'glatt',
+          kosherLevel: 'glatt' as const,
           shabbatCutoffTime: 'Thursday 2:00 PM',
           offersCatering: true,
           ownerId: '1',
