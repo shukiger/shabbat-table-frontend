@@ -132,6 +132,15 @@ const errorPatterns = [
       console.log(`🔧 Fixing: Field '${fieldName}' not assignable to type '${expectedType}'`);
       return fixFormFieldMismatch(fieldName, expectedType);
     }
+  },
+  {
+    pattern: /Property '([^']+)' does not exist on type 'IntrinsicAttributes & ([^']+)'/,
+    fix: (match) => {
+      const propertyName = match[1];
+      const componentType = match[2];
+      console.log(`🔧 Fixing: Property '${propertyName}' does not exist on type '${componentType}'`);
+      return fixComponentPropError(propertyName, componentType);
+    }
   }
 ];
 
@@ -333,6 +342,22 @@ function fixFormFieldMismatch(fieldName, expectedType) {
       file: 'src/components/CreateEventForm.tsx',
       search: "id=\"maxGuests\"",
       replace: "id=\"maxAttendees\""
+    });
+  }
+  
+  return fixes;
+}
+
+function fixComponentPropError(propertyName, componentType) {
+  const fixes = [];
+  
+  // Handle Button component prop errors
+  if (componentType === 'ButtonProps' && propertyName === 'loading') {
+    // Remove the loading prop since it doesn't exist on Button
+    fixes.push({
+      file: 'src/components/CreateEventForm.tsx',
+      search: 'loading={loading}',
+      replace: 'disabled={loading}'
     });
   }
   

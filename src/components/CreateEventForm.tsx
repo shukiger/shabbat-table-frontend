@@ -173,7 +173,7 @@ export const CreateEventForm: React.FC<CreateEventFormProps> = ({
         </Button>
         <Button
           type="submit"
-          loading={loading}
+          disabled={loading}
         >
           Create Event
         </Button>
