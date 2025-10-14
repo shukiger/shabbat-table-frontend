@@ -238,7 +238,7 @@ export default function OrdersManagement() {
                         <span>{order.customer?.firstName} {order.customer?.lastName}</span>
                       </div>
                       <div className="flex items-center">
-                        <span className="font-medium">${order.totalAmount.toFixed(2)}</span>
+                        <span className="font-medium">${order.total.toFixed(2)}</span>
                       </div>
                     </div>
                   </div>
@@ -368,7 +368,7 @@ export default function OrdersManagement() {
                   <div className="flex justify-between items-center">
                     <span className="font-medium text-gray-900">Total</span>
                     <span className="text-xl font-semibold text-gray-900">
-                      ${selectedOrder.totalAmount.toFixed(2)}
+                      ${selectedOrder.total.toFixed(2)}
                     </span>
                   </div>
                 </div>

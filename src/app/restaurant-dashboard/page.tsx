@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { CuisineType, RestaurantStatus } from '../../types';
+import { CuisineType, RestaurantStatus, OrderStatus, Order, Restaurant, OrderItem } from '../../types';
 import { useRouter } from 'next/navigation';
 import { AuthButton } from '../../components/AuthButton';
 import { 
@@ -21,8 +21,8 @@ import { Card } from '../../components/Card';
 
 export default function RestaurantDashboard() {
   const router = useRouter();
-  const [restaurant, setRestaurant] = useState<any>(null);
-  const [recentOrders, setRecentOrders] = useState<any[]>([]);
+  const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
+  const [recentOrders, setRecentOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({
     totalOrders: 0,
@@ -76,27 +76,87 @@ export default function RestaurantDashboard() {
     setRestaurant(mockRestaurant);
     
     // Mock orders data
-    const mockOrders = [
+    const mockOrders: Order[] = [
       {
         id: 'order-1',
-        orderItems: [{ name: 'Challah & Wine Set', quantity: 2, price: 45 }],
-        totalAmount: 90,
-        status: 'PENDING',
-        createdAt: new Date()
+        orderNumber: 'ORD-001',
+        status: OrderStatus.PENDING,
+        orderType: 'delivery' as any,
+        paymentStatus: 'pending' as any,
+        subtotal: 90,
+        tax: 0,
+        deliveryFee: 0,
+        tip: 0,
+        total: 90,
+        customerId: 'customer-1',
+        restaurantId: 'restaurant-1',
+        orderItems: [{ 
+          id: 'item-1', 
+          quantity: 2, 
+          unitPrice: 45, 
+          totalPrice: 90, 
+          orderId: 'order-1', 
+          productId: 'product-1',
+          product: { id: 'product-1', name: 'Challah & Wine Set' } as any,
+          createdAt: new Date(), 
+          updatedAt: new Date() 
+        }],
+        createdAt: new Date(),
+        updatedAt: new Date()
       },
       {
         id: 'order-2',
-        orderItems: [{ name: 'Fish Course', quantity: 1, price: 35 }],
-        totalAmount: 35,
-        status: 'CONFIRMED',
-        createdAt: new Date()
+        orderNumber: 'ORD-002',
+        status: OrderStatus.CONFIRMED,
+        orderType: 'delivery' as any,
+        paymentStatus: 'pending' as any,
+        subtotal: 35,
+        tax: 0,
+        deliveryFee: 0,
+        tip: 0,
+        total: 35,
+        customerId: 'customer-2',
+        restaurantId: 'restaurant-1',
+        orderItems: [{ 
+          id: 'item-2', 
+          quantity: 1, 
+          unitPrice: 35, 
+          totalPrice: 35, 
+          orderId: 'order-2', 
+          productId: 'product-2',
+          product: { id: 'product-2', name: 'Fish Course' } as any,
+          createdAt: new Date(), 
+          updatedAt: new Date() 
+        }],
+        createdAt: new Date(),
+        updatedAt: new Date()
       },
       {
         id: 'order-3',
-        orderItems: [{ name: 'Main Course', quantity: 3, price: 28 }],
-        totalAmount: 84,
-        status: 'DELIVERED',
-        createdAt: new Date()
+        orderNumber: 'ORD-003',
+        status: OrderStatus.DELIVERED,
+        orderType: 'delivery' as any,
+        paymentStatus: 'paid' as any,
+        subtotal: 84,
+        tax: 0,
+        deliveryFee: 0,
+        tip: 0,
+        total: 84,
+        customerId: 'customer-3',
+        restaurantId: 'restaurant-1',
+        orderItems: [{ 
+          id: 'item-3', 
+          quantity: 3, 
+          unitPrice: 28, 
+          totalPrice: 84, 
+          orderId: 'order-3', 
+          productId: 'product-3',
+          product: { id: 'product-3', name: 'Main Course' } as any,
+          createdAt: new Date(), 
+          updatedAt: new Date() 
+        }],
+        createdAt: new Date(),
+        updatedAt: new Date()
       }
     ];
     
@@ -104,8 +164,8 @@ export default function RestaurantDashboard() {
     
     // Calculate stats
     const totalOrders = mockOrders.length;
-    const pendingOrders = mockOrders.filter(order => order.status === 'PENDING').length;
-    const totalRevenue = mockOrders.reduce((sum, order) => sum + order.totalAmount, 0);
+    const pendingOrders = mockOrders.filter(order => order.status === OrderStatus.PENDING).length;
+    const totalRevenue = mockOrders.reduce((sum, order) => sum + order.total, 0);
     const averageOrderValue = totalOrders > 0 ? totalRevenue / totalOrders : 0;
     
     setStats({
@@ -116,19 +176,19 @@ export default function RestaurantDashboard() {
     });
   }, []);
 
-  const getStatusColor = (status: string) => {
+  const getStatusColor = (status: OrderStatus) => {
     switch (status) {
-      case 'PENDING':
+      case OrderStatus.PENDING:
         return 'bg-yellow-100 text-yellow-800';
-      case 'CONFIRMED':
+      case OrderStatus.CONFIRMED:
         return 'bg-blue-100 text-blue-800';
-      case 'IN_PREPARATION':
+      case OrderStatus.PREPARING:
         return 'bg-orange-100 text-orange-800';
-      case 'OUT_FOR_DELIVERY':
+      case OrderStatus.OUT_FOR_DELIVERY:
         return 'bg-purple-100 text-purple-800';
-      case 'DELIVERED':
+      case OrderStatus.DELIVERED:
         return 'bg-green-100 text-green-800';
-      case 'CANCELLED':
+      case OrderStatus.CANCELLED:
         return 'bg-red-100 text-red-800';
       default:
         return 'bg-gray-100 text-gray-800';
@@ -352,13 +412,13 @@ export default function RestaurantDashboard() {
                   <tr key={order.id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{order.id}</td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      {order.orderItems.map((item: any, index: number) => (
+                      {order.orderItems?.map((item: OrderItem, index: number) => (
                         <div key={index}>
-                          {item.quantity}x {item.name}
+                          {item.quantity}x {item.product?.name || 'Unknown Item'}
                         </div>
                       ))}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${order.totalAmount.toFixed(2)}</td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${order.total.toFixed(2)}</td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getStatusColor(order.status)}`}>
                         {formatStatus(order.status)}
