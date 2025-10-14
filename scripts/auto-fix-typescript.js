@@ -317,6 +317,25 @@ function fixFormFieldMismatch(fieldName, expectedType) {
     });
   }
   
+  // Handle maxGuests -> maxAttendees mismatch
+  if (fieldName === 'maxGuests' && expectedType.includes('"maxAttendees"')) {
+    fixes.push({
+      file: 'src/components/CreateEventForm.tsx',
+      search: "register('maxGuests'",
+      replace: "register('maxAttendees'"
+    });
+    fixes.push({
+      file: 'src/components/CreateEventForm.tsx',
+      search: "errors.maxGuests",
+      replace: "errors.maxAttendees"
+    });
+    fixes.push({
+      file: 'src/components/CreateEventForm.tsx',
+      search: "id=\"maxGuests\"",
+      replace: "id=\"maxAttendees\""
+    });
+  }
+  
   return fixes;
 }
 

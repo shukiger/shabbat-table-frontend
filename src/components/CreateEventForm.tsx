@@ -105,19 +105,19 @@ export const CreateEventForm: React.FC<CreateEventFormProps> = ({
         </div>
 
         <div>
-          <label htmlFor="maxGuests" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="maxAttendees" className="block text-sm font-medium text-gray-700">
             Max Guests
           </label>
           <input
             type="number"
-            id="maxGuests"
+            id="maxAttendees"
             min="1"
-            {...register('maxGuests', { min: { value: 1, message: 'Must be at least 1' } })}
+            {...register('maxAttendees', { min: { value: 1, message: 'Must be at least 1' } })}
             className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
             placeholder="20"
           />
-          {errors.maxGuests && (
-            <p className="mt-1 text-sm text-red-600">{errors.maxGuests.message}</p>
+          {errors.maxAttendees && (
+            <p className="mt-1 text-sm text-red-600">{errors.maxAttendees.message}</p>
           )}
         </div>
       </div>
