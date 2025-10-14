@@ -142,8 +142,32 @@ export default function HomePage() {
         
         {/* Advanced Search */}
         <AdvancedSearch 
-          restaurants={restaurants} 
-          onFilterChange={setFilteredRestaurants} 
+          onSearch={(filters) => {
+            // Filter restaurants based on search criteria
+            let filtered = restaurants;
+            
+            if (filters.query) {
+              filtered = filtered.filter(restaurant => 
+                restaurant.name.toLowerCase().includes(filters.query.toLowerCase()) ||
+                restaurant.description?.toLowerCase().includes(filters.query.toLowerCase())
+              );
+            }
+            
+            if (filters.cuisineType) {
+              filtered = filtered.filter(restaurant => 
+                restaurant.cuisineType === filters.cuisineType
+              );
+            }
+            
+            if (filters.minRating > 0) {
+              filtered = filtered.filter(restaurant => 
+                restaurant.rating >= filters.minRating
+              );
+            }
+            
+            setFilteredRestaurants(filtered);
+          }}
+          onClear={() => setFilteredRestaurants(restaurants)}
         />
         
         {/* Results Counter */}
