@@ -1,0 +1,198 @@
+{
+  "common": {
+    "loading": "טוען...",
+    "error": "שגיאה",
+    "success": "הצלחה",
+    "cancel": "ביטול",
+    "save": "שמור",
+    "delete": "מחק",
+    "edit": "ערוך",
+    "add": "הוסף",
+    "back": "חזור",
+    "next": "הבא",
+    "previous": "קודם",
+    "submit": "שלח",
+    "close": "סגור",
+    "search": "חיפוש",
+    "filter": "סינון",
+    "clear": "נקה",
+    "view": "צפה",
+    "select": "בחר",
+    "all": "הכל",
+    "none": "אף אחד",
+    "yes": "כן",
+    "no": "לא"
+  },
+  "navigation": {
+    "market": "שוק",
+    "events": "אירועים",
+    "admin": "מנהל",
+    "dashboard": "לוח בקרה",
+    "profile": "פרופיל",
+    "orders": "הזמנות",
+    "menu": "תפריט",
+    "settings": "הגדרות",
+    "logout": "התנתק",
+    "login": "התחבר",
+    "register": "הרשמה"
+  },
+  "homepage": {
+    "title": "בנה את סעודת השבת המושלמת שלך",
+    "subtitle": "הזמן מהמסעדות הכשרות הטובות ביותר לשולחן השבת שלך",
+    "searchPlaceholder": "חפש חלה, דגים, מנות עיקריות, קינוחים...",
+    "allCuisines": "כל המטבחים",
+    "searchResults": "תוצאות חיפוש",
+    "shabbatMarket": "שוק השבת",
+    "restaurantsFound": "מסעדה(ות) כשרה(ות) נמצאו",
+    "viewAll": "צפה בהכל"
+  },
+  "restaurant": {
+    "aLaCarte": "א-לה-קארט (בנה את הארוחה שלך)",
+    "comboPackages": "חבילות קומבו",
+    "buildYourMeal": "בנה את סעודת השבת שלך",
+    "selectIndividualItems": "בחר פריטים בודדים ליצירת סעודת השבת המושלמת שלך",
+    "preConfiguredPackages": "חבילות מוכנות מראש לתכנון קל של סעודת השבת",
+    "noPackagesAvailable": "אין חבילות זמינות",
+    "noPackagesMessage": "למסעדה זו אין חבילות קומבו עדיין. נסה את אפשרות א-לה-קארט במקום.",
+    "selectPackage": "בחר חבילה",
+    "serves": "מספיק ל",
+    "packageIncludes": "החבילה כוללת",
+    "chooseFrom": "בחר {count} מ-{category}",
+    "rating": "דירוג",
+    "reviews": "ביקורות",
+    "deliveryTime": "זמן משלוח",
+    "minimumOrder": "הזמנה מינימלית",
+    "deliveryFee": "דמי משלוח"
+  },
+  "shabbatBanner": {
+    "orderByDeadline": "הזמן עד יום חמישי 17:00 לשבת השבוע",
+    "timeRemaining": "(נותרו {time})",
+    "orderingClosed": "ההזמנות לשבת השבוע נסגרו. אנא הזמן עד יום חמישי 17:00 לשבת הבאה."
+  },
+  "events": {
+    "title": "אירועי שבת",
+    "subtitle": "קייטרינג לחגיגות השבת המיוחדות שלך",
+    "eventBuilder": "בונה אירועים",
+    "startPlanning": "התחל לתכנן את האירוע שלך",
+    "cateringServices": "שירותי קייטרינג",
+    "requestQuote": "בקש הצעת מחיר",
+    "contactCaterer": "צור קשר עם הקייטר",
+    "eventTypes": {
+      "kiddush": "קידוש",
+      "barMitzvah": "בר מצווה",
+      "batMitzvah": "בת מצווה",
+      "shevaBrachot": "שבע ברכות",
+      "aufruf": "עליה לתורה",
+      "shaloshSeudot": "סעודה שלישית",
+      "familyGathering": "מפגש משפחתי",
+      "other": "אחר"
+    }
+  },
+  "eventBuilder": {
+    "title": "בונה אירועים - אשף",
+    "step": "שלב {current} מתוך {total}",
+    "complete": "{percent}% הושלם",
+    "step1": {
+      "title": "מהו אופי האירוע?",
+      "guestCount": "כמה אורחים אתה מצפה?",
+      "descriptions": {
+        "kiddush": "רענון לאחר התפילה",
+        "barMitzvah": "חגיגת בגרות",
+        "batMitzvah": "חגיגת בגרות",
+        "shevaBrachot": "חגיגות שבוע החתונה",
+        "aufruf": "חגיגה לפני החתונה",
+        "shaloshSeudot": "סעודה שלישית של השבת",
+        "familyGathering": "חגיגה משפחתית",
+        "other": "אירוע מיוחד"
+      }
+    },
+    "step2": {
+      "title": "מהו סגנון ההגשה המועדף עליך?",
+      "buffet": "סגנון בופה",
+      "buffetDesc": "שירות עצמי עם אפשרויות מרובות",
+      "plated": "מנות מוגשות",
+      "platedDesc": "שירות פורמלי עם צלחות אישיות",
+      "foodPreferences": "איזה סוג אוכל אתה מחפש?",
+      "appetizersOnly": "רק מנות פתיחה",
+      "appetizersDesc": "רענון קל ומזון אצבעות",
+      "fullMeal": "ארוחה מלאה",
+      "fullMealDesc": "ארוחה רב-קורסית מלאה",
+      "dessertCoffee": "קינוח וקפה",
+      "dessertCoffeeDesc": "ממתקים ומשקאות"
+    },
+    "step3": {
+      "title": "מה עוד אתה צריך כדי להפוך את האירוע שלך למושלם?",
+      "services": {
+        "servingUtensils": "כלי הגשה",
+        "hotPlates": "פלטות",
+        "hotWaterUrn": "מיחם מים",
+        "waitstaff": "מלצרים",
+        "postEventCleaning": "ניקיון",
+        "tableclothsCutlery": "מפות וסכו\"ם"
+      }
+    }
+  },
+  "catering": {
+    "buildYourOwnMenu": "בנה את התפריט שלך",
+    "browseMenus": "עיין בתפריטים ובנה הצעת מחיר",
+    "browseMenusDesc": "חקור תפריטי קייטרינג מלאים, הוסף פריטים לרשימת הצעת המחיר שלך וקבל המלצות חכמות על כמויות.",
+    "customQuote": "קבל הצעת מחיר מותאמת",
+    "sendDetailsToCaterers": "שלח פרטים לקייטרים",
+    "sendDetailsDesc": "תן לקייטרים המומחים שלנו לבדוק את פרטי האירוע שלך ולשלוח לך הצעה מותאמת.",
+    "recommendations": "המלצות",
+    "forGuests": "עבור {guestCount} אורחים, אנו ממליצים ~{quantity} {item}",
+    "quoteCart": "עגלת הצעת מחיר",
+    "requestQuote": "בקש הצעת מחיר לתפריט זה",
+    "selectedItems": "פריטים נבחרים",
+    "totalItems": "סה\"כ פריטים: {count}",
+    "noItemsSelected": "לא נבחרו פריטים עדיין"
+  },
+  "productCategories": {
+    "challahWine": "חלה ויין",
+    "saladsAppetizers": "סלטים ומנות פתיחה",
+    "fishCourse": "מנת דג",
+    "mainCourse": "מנה עיקרית",
+    "sideDishes": "תוספות",
+    "desserts": "קינוחים",
+    "tableEssentials": "אביזרי שולחן"
+  },
+  "auth": {
+    "login": "התחבר",
+    "register": "הרשמה",
+    "email": "אימייל",
+    "password": "סיסמה",
+    "firstName": "שם פרטי",
+    "lastName": "שם משפחה",
+    "phone": "טלפון",
+    "forgotPassword": "שכחת סיסמה?",
+    "dontHaveAccount": "אין לך חשבון?",
+    "alreadyHaveAccount": "כבר יש לך חשבון?",
+    "signUp": "הרשמה",
+    "signIn": "התחברות"
+  },
+  "cart": {
+    "title": "עגלת קניות",
+    "empty": "העגלה שלך ריקה",
+    "addItems": "הוסף כמה פריטים כדי להתחיל",
+    "subtotal": "סכום ביניים",
+    "tax": "מס",
+    "deliveryFee": "דמי משלוח",
+    "total": "סה\"כ",
+    "checkout": "תשלום",
+    "continueShopping": "המשך בקניות",
+    "remove": "הסר",
+    "quantity": "כמות"
+  },
+  "dashboard": {
+    "overview": "סקירה כללית",
+    "recentOrders": "הזמנות אחרונות",
+    "totalRevenue": "הכנסות כוללות",
+    "totalOrders": "סה\"כ הזמנות",
+    "pendingOrders": "הזמנות ממתינות",
+    "cateringLeads": "לידים לקייטרינג",
+    "menuManagement": "ניהול תפריט",
+    "packageManagement": "ניהול חבילות",
+    "analytics": "ניתוח נתונים",
+    "settings": "הגדרות"
+  }
+}

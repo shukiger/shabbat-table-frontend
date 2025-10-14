@@ -1,27 +1,44 @@
 {
-  "name": "shabbat-table-frontend",
-  "version": "0.1.0",
+  "name": "shuk-demo",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "build:production": "NODE_ENV=production next build",
+    "start:production": "NODE_ENV=production next start",
+    "export": "next export",
+    "analyze": "ANALYZE=true next build",
+    "demo:dev": "cp next.config.demo.js next.config.js && npm run dev",
+    "demo:build": "cp next.config.demo.js next.config.js && npm run build",
+    "demo:deploy": "npm run demo:build && npx vercel --prod",
+    "shuk:dev": "cp next.config.shuk.js next.config.js && npm run dev",
+    "shuk:build": "cp next.config.shuk.js next.config.js && npm run build",
+    "shuk:deploy": "npm run shuk:build && npx vercel --prod --name shuk-info",
+    "shuk:minimal": "cp next.config.minimal.js next.config.js && npm run build",
+    "shuk:deploy-minimal": "npm run shuk:minimal && npx vercel --prod --name shuk-info"
   },
   "dependencies": {
+    "@headlessui/react": "^2.2.7",
+    "@heroicons/react": "^2.2.0",
+    "axios": "^1.11.0",
+    "next": "15.4.6",
+    "next-intl": "^4.3.5",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "next": "15.4.6"
+    "react-hook-form": "^7.62.0"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@tailwindcss/postcss": "^4",
-    "tailwindcss": "^4",
     "eslint": "^9",
     "eslint-config-next": "15.4.6",
-    "@eslint/eslintrc": "^3"
+    "tailwindcss": "^4",
+    "typescript": "^5"
   }
 }

@@ -1,0 +1,198 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "submit": "Submit",
+    "close": "Close",
+    "search": "Search",
+    "filter": "Filter",
+    "clear": "Clear",
+    "view": "View",
+    "select": "Select",
+    "all": "All",
+    "none": "None",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "navigation": {
+    "market": "Market",
+    "events": "Events",
+    "admin": "Admin",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "orders": "Orders",
+    "menu": "Menu",
+    "settings": "Settings",
+    "logout": "Logout",
+    "login": "Login",
+    "register": "Register"
+  },
+  "homepage": {
+    "title": "Build Your Perfect Shabbat Meal",
+    "subtitle": "Order from the finest kosher restaurants for your Shabbat table",
+    "searchPlaceholder": "Search for challah, fish, main courses, desserts...",
+    "allCuisines": "All Cuisines",
+    "searchResults": "Search Results",
+    "shabbatMarket": "Shabbat Market",
+    "restaurantsFound": "kosher restaurant(s) found",
+    "viewAll": "View All"
+  },
+  "restaurant": {
+    "aLaCarte": "A La Carte (Build Your Own Meal)",
+    "comboPackages": "Combo Packages",
+    "buildYourMeal": "Build Your Shabbat Meal",
+    "selectIndividualItems": "Select individual items to create your perfect Shabbat meal",
+    "preConfiguredPackages": "Pre-configured packages for easy Shabbat meal planning",
+    "noPackagesAvailable": "No packages available",
+    "noPackagesMessage": "This restaurant doesn't have any combo packages yet. Try the A La Carte option instead.",
+    "selectPackage": "Select Package",
+    "serves": "Serves",
+    "packageIncludes": "Package Includes",
+    "chooseFrom": "Choose {count} from {category}",
+    "rating": "Rating",
+    "reviews": "reviews",
+    "deliveryTime": "Delivery Time",
+    "minimumOrder": "Minimum Order",
+    "deliveryFee": "Delivery Fee"
+  },
+  "shabbatBanner": {
+    "orderByDeadline": "Order by Thursday 5:00 PM for this week's Shabbat",
+    "timeRemaining": "({time} remaining)",
+    "orderingClosed": "Ordering for this week's Shabbat has closed. Please order by Thursday 5:00 PM for next week."
+  },
+  "events": {
+    "title": "Shabbat Events",
+    "subtitle": "Catering for your special Shabbat celebrations",
+    "eventBuilder": "Event Builder",
+    "startPlanning": "Start Planning Your Event",
+    "cateringServices": "Catering Services",
+    "requestQuote": "Request Quote",
+    "contactCaterer": "Contact Caterer",
+    "eventTypes": {
+      "kiddush": "Kiddush",
+      "barMitzvah": "Bar Mitzvah",
+      "batMitzvah": "Bat Mitzvah",
+      "shevaBrachot": "Sheva Brachot",
+      "aufruf": "Aufruf",
+      "shaloshSeudot": "Shalosh Seudot",
+      "familyGathering": "Family Gathering",
+      "other": "Other"
+    }
+  },
+  "eventBuilder": {
+    "title": "Event Builder Wizard",
+    "step": "Step {current} of {total}",
+    "complete": "{percent}% Complete",
+    "step1": {
+      "title": "What is the nature of the event?",
+      "guestCount": "How many guests are you expecting?",
+      "descriptions": {
+        "kiddush": "Post-service refreshments",
+        "barMitzvah": "Coming of age celebration",
+        "batMitzvah": "Coming of age celebration",
+        "shevaBrachot": "Wedding week celebrations",
+        "aufruf": "Pre-wedding celebration",
+        "shaloshSeudot": "Third meal of Shabbat",
+        "familyGathering": "Family celebration",
+        "other": "Special occasion"
+      }
+    },
+    "step2": {
+      "title": "What is your preferred serving style?",
+      "buffet": "Buffet Style",
+      "buffetDesc": "Self-service with multiple options",
+      "plated": "Plated Courses",
+      "platedDesc": "Formal service with individual plates",
+      "foodPreferences": "What kind of food are you looking for?",
+      "appetizersOnly": "Appetizers Only",
+      "appetizersDesc": "Light refreshments and finger foods",
+      "fullMeal": "Full Meal",
+      "fullMealDesc": "Complete multi-course meal",
+      "dessertCoffee": "Dessert & Coffee",
+      "dessertCoffeeDesc": "Sweet treats and beverages"
+    },
+    "step3": {
+      "title": "What else do you need to make your event perfect?",
+      "services": {
+        "servingUtensils": "Serving Utensils",
+        "hotPlates": "Hot Plates",
+        "hotWaterUrn": "Hot Water Urn",
+        "waitstaff": "Waitstaff",
+        "postEventCleaning": "Post-Event Cleaning",
+        "tableclothsCutlery": "Tablecloths & Cutlery"
+      }
+    }
+  },
+  "catering": {
+    "buildYourOwnMenu": "Build Your Own Menu",
+    "browseMenus": "Browse Menus & Build a Quote",
+    "browseMenusDesc": "Explore full catering menus, add items to your quote list, and get smart recommendations on quantities.",
+    "customQuote": "Get a Custom Quote",
+    "sendDetailsToCaterers": "Send Details to Caterers",
+    "sendDetailsDesc": "Let our expert caterers review your event details and send you a custom proposal.",
+    "recommendations": "Recommendations",
+    "forGuests": "For {guestCount} guests, we recommend ~{quantity} {item}",
+    "quoteCart": "Quote Cart",
+    "requestQuote": "Request Quote for this Menu",
+    "selectedItems": "Selected Items",
+    "totalItems": "Total Items: {count}",
+    "noItemsSelected": "No items selected yet"
+  },
+  "productCategories": {
+    "challahWine": "Challah & Wine",
+    "saladsAppetizers": "Salads & Appetizers",
+    "fishCourse": "Fish Course",
+    "mainCourse": "Main Course",
+    "sideDishes": "Side Dishes",
+    "desserts": "Desserts",
+    "tableEssentials": "Table Essentials"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "email": "Email",
+    "password": "Password",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "phone": "Phone",
+    "forgotPassword": "Forgot Password?",
+    "dontHaveAccount": "Don't have an account?",
+    "alreadyHaveAccount": "Already have an account?",
+    "signUp": "Sign Up",
+    "signIn": "Sign In"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "addItems": "Add some items to get started",
+    "subtotal": "Subtotal",
+    "tax": "Tax",
+    "deliveryFee": "Delivery Fee",
+    "total": "Total",
+    "checkout": "Checkout",
+    "continueShopping": "Continue Shopping",
+    "remove": "Remove",
+    "quantity": "Quantity"
+  },
+  "dashboard": {
+    "overview": "Overview",
+    "recentOrders": "Recent Orders",
+    "totalRevenue": "Total Revenue",
+    "totalOrders": "Total Orders",
+    "pendingOrders": "Pending Orders",
+    "cateringLeads": "Catering Leads",
+    "menuManagement": "Menu Management",
+    "packageManagement": "Package Management",
+    "analytics": "Analytics",
+    "settings": "Settings"
+  }
+}
