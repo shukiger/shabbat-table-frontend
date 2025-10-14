@@ -268,7 +268,7 @@ export default function OrdersManagement() {
                     
                     {order.status === OrderStatus.PENDING && (
                       <Button
-                        variant="danger"
+                        variant="secondary"
                         size="sm"
                         onClick={() => handleUpdateOrderStatus(order.id, OrderStatus.CANCELLED)}
                       >
