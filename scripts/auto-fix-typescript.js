@@ -123,6 +123,15 @@ const errorPatterns = [
       console.log(`🔧 Fixing: Field '${fieldName}' not assignable to type '${expectedType}'`);
       return fixFormFieldMismatch(fieldName, expectedType);
     }
+  },
+  {
+    pattern: /Argument of type '"([^"]+)"' is not assignable to parameter of type '([^']+)'/,
+    fix: (match) => {
+      const fieldName = match[1];
+      const expectedType = match[2];
+      console.log(`🔧 Fixing: Field '${fieldName}' not assignable to type '${expectedType}'`);
+      return fixFormFieldMismatch(fieldName, expectedType);
+    }
   }
 ];
 
@@ -286,6 +295,25 @@ function fixFormFieldMismatch(fieldName, expectedType) {
       file: 'src/components/CreateEventForm.tsx',
       search: "watch('endTime')",
       replace: "watch('time')"
+    });
+  }
+  
+  // Handle eventDate -> date mismatch
+  if (fieldName === 'eventDate' && expectedType.includes('"date"')) {
+    fixes.push({
+      file: 'src/components/CreateEventForm.tsx',
+      search: "register('eventDate'",
+      replace: "register('date'"
+    });
+    fixes.push({
+      file: 'src/components/CreateEventForm.tsx',
+      search: "errors.eventDate",
+      replace: "errors.date"
+    });
+    fixes.push({
+      file: 'src/components/CreateEventForm.tsx',
+      search: "id=\"eventDate\"",
+      replace: "id=\"date\""
     });
   }
   

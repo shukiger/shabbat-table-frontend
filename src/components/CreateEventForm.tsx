@@ -90,17 +90,17 @@ export const CreateEventForm: React.FC<CreateEventFormProps> = ({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label htmlFor="eventDate" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="date" className="block text-sm font-medium text-gray-700">
             Event Date *
           </label>
           <input
             type="date"
-            id="eventDate"
-            {...register('eventDate', { required: 'Event date is required' })}
+            id="date"
+            {...register('date', { required: 'Event date is required' })}
             className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
           />
-          {errors.eventDate && (
-            <p className="mt-1 text-sm text-red-600">{errors.eventDate.message}</p>
+          {errors.date && (
+            <p className="mt-1 text-sm text-red-600">{errors.date.message}</p>
           )}
         </div>
 
