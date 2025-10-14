@@ -91,7 +91,7 @@ export default function OrderHistoryPage() {
   };
 
   const calculateTotal = (order: Order) => {
-    const subtotal = order.orderItems?.reduce((sum, item) => sum + (item.price * item.quantity), 0) || 0;
+    const subtotal = order.orderItems?.reduce((sum, item) => sum + (item.unitPrice * item.quantity), 0) || 0;
     return subtotal + (order.deliveryFee || 0);
   };
 
