@@ -26,6 +26,22 @@ const errorPatterns = [
     }
   },
   {
+    pattern: /Property '(\w+)' does not exist on type '(\w+)'/,
+    fix: (match, property, type) => {
+      console.log(`🔧 Fixing: Property '${property}' does not exist on type '${type}'`);
+      return fixMissingProperty(property, type);
+    }
+  },
+  {
+    pattern: /Property (\w+) does not exist on type (\w+)/,
+    fix: (match) => {
+      const property = match[1];
+      const type = match[2];
+      console.log(`🔧 Fixing: Property '${property}' does not exist on type '${type}'`);
+      return fixMissingProperty(property, type);
+    }
+  },
+  {
     pattern: /Type error: Type '([^']+)' is not assignable to type '([^']+)'/,
     fix: (match, actualType, expectedType) => {
       console.log(`🔧 Fixing: Type '${actualType}' is not assignable to type '${expectedType}'`);
@@ -178,7 +194,8 @@ function main() {
   
   // Check each error pattern
   errorPatterns.forEach(pattern => {
-    const matches = deploymentLogs.match(new RegExp(pattern.pattern.source, 'g'));
+    const globalPattern = new RegExp(pattern.pattern.source, 'g');
+    const matches = deploymentLogs.match(globalPattern);
     
     if (matches) {
       matches.forEach(match => {
