@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useRouter } from 'next/navigation';
 import { restaurantsApi, productsApi } from '../../../services/api';
-import { Restaurant, Product, ProductCategory, UserRole } from '../../../types';
+import { Restaurant, Product, ProductCategory, UserRole, ProductStatus } from '../../../types';
 import { Button } from '../../../components/Button';
 import { Card } from '../../../components/Card';
 import { AuthButton } from '../../../components/AuthButton';
@@ -71,8 +71,8 @@ export default function MenuManagement() {
 
   const handleToggleProductStatus = async (productId: string, currentStatus: string) => {
     try {
-      const newStatus = currentStatus === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE';
-      await productsApi.updateStatus(productId, newStatus);
+      const newStatus = currentStatus === ProductStatus.AVAILABLE ? ProductStatus.UNAVAILABLE : ProductStatus.AVAILABLE;
+      await productsApi.update(productId, { status: newStatus });
       setProducts(products.map(p => 
         p.id === productId ? { ...p, status: newStatus } : p
       ));
@@ -213,9 +213,9 @@ export default function MenuManagement() {
                     <button
                       onClick={() => handleToggleProductStatus(product.id, product.status)}
                       className="p-1 rounded-full hover:bg-gray-100 transition-colors"
-                      title={product.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}
+                      title={product.status === ProductStatus.AVAILABLE ? 'Deactivate' : 'Activate'}
                     >
-                      {product.status === 'ACTIVE' ? (
+                      {product.status === ProductStatus.AVAILABLE ? (
                         <EyeIcon className="h-4 w-4 text-green-600" />
                       ) : (
                         <EyeSlashIcon className="h-4 w-4 text-gray-400" />
@@ -267,7 +267,7 @@ export default function MenuManagement() {
                 <div className="flex items-center justify-between text-sm text-gray-500">
                   <span>Preparation: {product.preparationTime} min</span>
                   <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                    product.status === 'ACTIVE' 
+                    product.status === ProductStatus.AVAILABLE 
                       ? 'bg-green-100 text-green-800' 
                       : 'bg-gray-100 text-gray-800'
                   }`}>
