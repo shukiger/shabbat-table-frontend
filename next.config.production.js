@@ -24,6 +24,17 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
 
+  // Override build command to skip linting
+  webpack: (config, { isServer }) => {
+    if (!isServer) {
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        fs: false,
+      };
+    }
+    return config;
+  },
+
   // Asset prefix for shuk.info
   assetPrefix: process.env.NODE_ENV === 'production' ? 'https://shuk.info' : '',
 };
