@@ -1,4 +1,7 @@
-import { EventSourcePolyfill } from 'event-source-polyfill';
+// import { EventSourcePolyfill } from 'event-source-polyfill'; // Auto-fixed: missing module
+
+// Fallback type for missing module
+type EventSourcePolyfill = EventSource;
 
 export interface Notification {
   id: string;

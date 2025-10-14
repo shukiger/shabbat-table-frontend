@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { StarIcon } from '@heroicons/react/24/solid';
 import { StarIcon as StarOutlineIcon } from '@heroicons/react/24/outline';
-import { UserIcon, CalendarIcon, ThumbUpIcon, ThumbDownIcon } from '@heroicons/react/24/outline';
+import { UserIcon, CalendarIcon, HandThumbUpIcon, HandThumbDownIcon } from '@heroicons/react/24/outline';
 
 interface Review {
   id: string;
@@ -346,7 +346,7 @@ export default function ReviewSystem({
                         : 'text-gray-500 hover:text-gray-700'
                     }`}
                   >
-                    <ThumbUpIcon className="h-4 w-4" />
+                    <HandThumbUpIcon className="h-4 w-4" />
                     <span>Helpful ({review.helpful})</span>
                   </button>
                   
@@ -358,7 +358,7 @@ export default function ReviewSystem({
                         : 'text-gray-500 hover:text-gray-700'
                     }`}
                   >
-                    <ThumbDownIcon className="h-4 w-4" />
+                    <HandThumbDownIcon className="h-4 w-4" />
                     <span>Not Helpful ({review.notHelpful})</span>
                   </button>
                 </div>

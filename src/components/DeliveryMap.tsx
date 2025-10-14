@@ -133,7 +133,7 @@ export default function DeliveryMap({
           destination: { lat: deliveryLocation.lat, lng: deliveryLocation.lng },
           travelMode: (window as any).google.maps.TravelMode.DRIVING,
         },
-        (result, status) => {
+        (result: any, status: any) => {
           if (status === 'OK') {
             directionsRenderer.setDirections(result);
           }
@@ -184,7 +184,7 @@ export default function DeliveryMap({
         `,
       });
 
-      const deliveryMarker = map.getMarkers?.()?.find(m => m.getTitle() === deliveryLocation.name);
+      const deliveryMarker = map.getMarkers?.()?.find((m: any) => m.getTitle() === deliveryLocation.name);
       if (deliveryMarker) {
         deliveryMarker.addListener('click', () => {
           deliveryInfoWindow.open(map, deliveryMarker);

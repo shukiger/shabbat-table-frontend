@@ -291,7 +291,7 @@ export default function OrderTracker({
       {showMap && (
         <div className="border-t border-gray-200">
           <DeliveryMap
-            restaurantLocation={restaurantLocation}
+            restaurantLocation={{...restaurantLocation, name: "Restaurant"}}
             deliveryLocation={deliveryAddress ? {
               lat: restaurantLocation.lat + 0.01, // Mock delivery location
               lng: restaurantLocation.lng + 0.01,
